@@ -30,6 +30,10 @@
 
 `*_文献清单.md`、检索说明/检索式 md、文献导读 md、专题自己的 `build_*.py` 等生成脚本。
 
+### 1.7 用户明确指定子集时
+
+用户明确只要部分格式（例如"只保留 pdf 和 html、bib、ris"）时，按用户要求交付，并在交付说明里列出未生成的默认项（如 xlsx）及原因。用户没有指定时，仍按 §1 五件套执行。任何情况下都不得漏掉 arXiv 下载脚本。
+
 ---
 
 ## 2 单一数据源
@@ -38,6 +42,8 @@
 - 数据源两种形态，按专题既有结构选择：
   - **Markdown 表格型**：`*清单*.md` 的表格 + `references_*.bib` → `build_index.py`
   - **xlsx 内嵌型**：含「文献总表」的 `.xlsx` → `build_delivery.py`
+- **接续既有专题**（本轮只做增量补充）时，新条目与既有条目合并到同一份数据源，用轮次字段标记来源批次，保留既有 PDF 清单；不得只交付新增条目而导致旧结果丢失。合并后按 §4 重新自检条数。
+- **联系人邮箱**：Crossref / OpenAlex / Unpaywall 的礼貌池参数取 `SCHOLAR_CONTACT_EMAIL`（回退 `PUBMED_EMAIL`）。邮箱只用于请求参数，不写入交付物。
 - 中文条目的标识符**只能**用 CNKI 工具返回的 `url`（`kns.cnki.net/kcms/detail/detail.aspx?dbcode=..&filename=..`）。该端点对任意 filename 都返回 200，链接不可按 URL 规则手工拼接。
 
 ---

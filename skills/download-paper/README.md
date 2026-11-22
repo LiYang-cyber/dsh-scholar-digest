@@ -9,6 +9,7 @@
 | `SKILL.md` | Agent 入口与端到端工作流 |
 | `AGENTS.md` | 交付契约：五件套、单一数据源、生成命令、自检与边界 |
 | `scripts/new-topic.ps1` | 在调用项目里建专题骨架（`raw/`、`cache/`、`PDF/`、检索说明） |
+| `scripts/channel-probe.py` | 通道可用性自检：modsearch、CNKI、OpenAlex、Crossref、Unpaywall、arXiv、S2、Scopus/SD |
 | `build_index.py` | 从 `*清单*.md` + `references_*.bib` 生成 HTML / xlsx / arXiv 下载脚本 |
 | `build_delivery.py` | 从含「文献总表」的 xlsx 生成 HTML / RIS / arXiv 下载脚本 |
 | `export_cnki_refs.py` | 导出知网部分的 RIS / BibTeX，过程清单落 `_archive` |

@@ -141,6 +141,14 @@ uv run --with pyyaml python .\preset\build-preset-module.py .\preset\cordis-patc
 | nature-academic-search（可选） | 检测到 `$DSH_HOME/skills/nature-academic-search/mcp-server` 且其 `.venv` 存在 | 提供 CrossRef / PubMed / arXiv 统一检索；Scopus / ScienceDirect 另需本机 `pybliometrics` 配置，未配置时该源在返回的 `errors` 字段报错 |
 | `web_search` / `read_page` | 宿主 profile 的 `@liustack/modsearch` 插件 | 该插件需从 npm 安装（`@liustack/modsearch`，带 `dist/main.js`）；从 GitHub 源码安装时缺构建产物，调用会报 `dist/main.js missing`，与本插件无关 |
 
+开工前先跑技能自带的通道自检，把结果写进检索说明与交付 HTML，而不是逐个试错：
+
+```powershell
+python <技能目录>\scripts\channel-probe.py --email <联系人邮箱>
+```
+
+联系人邮箱优先取 `SCHOLAR_CONTACT_EMAIL`，回退 `PUBMED_EMAIL`；Crossref / OpenAlex / Unpaywall 用它进入礼貌池，Unpaywall 必须有邮箱才能查 OA 全文。自检会报告 modsearch、CNKI、OpenAlex、Crossref、Unpaywall、arXiv、Semantic Scholar、Scopus/ScienceDirect 八项状态。
+
 ## 已知限制
 
 - preset 定义在宿主启动时 eager 挂载，随时可用的文献 MCP 进程随应用常驻，与是否选中该 preset 无关。
