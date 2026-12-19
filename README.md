@@ -18,7 +18,7 @@ CNKI 服务端（本仓库 `servers/cnki-search`）随插件一起安装，路�
 
 ## 安装
 
-前置：DeepSeek Harness **0.2.2-rc.1 及以上**（见 `engines.dsh`）、[uv](https://github.com/astral-sh/uv)（CNKI / arXiv / Semantic Scholar 源用它启动）、Node.js（PubMed 源经 `npx` 启动）。
+前置：DeepSeek Harness **0.3.0-rc.3 及以上**（见 `engines.dsh`；0.2.x 请用 0.1.6）、[uv](https://github.com/astral-sh/uv)（CNKI / arXiv / Semantic Scholar 源用它启动）、Node.js（PubMed 源经 `npx` 启动）。
 
 ```powershell
 # npm 安装（推荐）
@@ -116,8 +116,8 @@ uv run --with openpyxl python skills/download-paper/build_delivery.py examples/d
 
 ## 兼容性与维护
 
-- **宿主要求**：`engines.dsh = ">=0.2.2-rc.1 <0.3.0-0"`，并在 `dsh.compatibility.dshReleases` 里声明 `0.2.2-rc.1+` 兼容。插件只依赖 Host 服务（`ctx.skills`、`ctx.agentPresets`）与 Node 内置模块，不引入额外运行时依赖；preset 行清单来自安装时 DSH 的 `preset-standard`（当前版本按 0.2.2-rc.3 生成，含 `tool-office` 等新行），更旧的 0.2.x 上 preset 可能挂不起来。
-- 在 **DSH 0.2.2-rc.3 + Windows** 上实测。DSH 升级后重新生成 `lib/preset.js`：
+- **宿主要求**：`engines.dsh = "^0.3.0-rc.3"`，并在 `dsh.compatibility.dshReleases` 里声明 `0.3.0-rc.3+` 兼容。插件只依赖 Host 服务（`ctx.skills`、`ctx.agentPresets`）与 Node 内置模块，不引入额外运行时依赖；preset 行清单来自安装时 DSH 的 `preset-standard`（当前版本按 0.3.0-rc.4 生成，含 `tool-document`、`tool-cordis` 等 0.3.0 的行；`tool-office` 在 0.3.0 已改名为 `tool-document`）。0.2.x 上请使用 0.1.6。
+- 在 **DSH 0.3.0-rc.4 + Windows** 上实测。DSH 升级后重新生成 `lib/preset.js`：
 
 ```powershell
 python .\preset\gen-preset.py --from-cli `
@@ -125,7 +125,7 @@ python .\preset\gen-preset.py --from-cli `
   --academic-search-dir "C:/Users/you/.dsh/skills/nature-academic-search/mcp-server" `
   --skill-dir "C:/Users/you/.dsh/skills" `
   --out .\preset\cordis-patch.example.yml
-uv run --with pyyaml python .\preset\build-preset-module.py .\preset\cordis-patch.example.yml .\lib\preset.js 0.2.2-rc.3
+uv run --with pyyaml python .\preset\build-preset-module.py .\preset\cordis-patch.example.yml .\lib\preset.js 0.3.0-rc.4
 ```
 
 - CNKI 服务端自带测试：`uv run --directory .\servers\cnki-search --extra dev pytest -m "not live" -q`。
@@ -179,6 +179,6 @@ python <技能目录>\scripts\channel-probe.py --email <联系人邮箱>
 
 `dsh-scholar-digest` is a DeepSeek Harness plugin that ships two things: an **academic research preset** (academic persona plus four literature MCP sources — CNKI with server-side link mapping to the openable `kns.cnki.net` page, arXiv, PubMed and Semantic Scholar — and, when the [nature-academic-search](https://github.com/Yuan1z0825/nature-skills) server is installed locally, its CrossRef/Scopus/ScienceDirect source as a fifth) and the **`download-paper` skill** (turn a search topic into one delivery directory: offline HTML index, XLSX table, BibTeX, RIS, and an arXiv batch-download script, all from one normalized record set).
 
-Install: `dsh plugin --profile desktop add dsh-scholar-digest` (npm) or `dsh plugin --profile desktop add github:LiYang-cyber/dsh-scholar-digest`. Host requirement: DSH `>=0.2.2-rc.1 <0.3.0-0` (`engines.dsh`), plus `uv` and Node.js; tested on Windows with 0.2.2-rc.3.
+Install: `dsh plugin --profile desktop add dsh-scholar-digest` (npm) or `dsh plugin --profile desktop add github:LiYang-cyber/dsh-scholar-digest`. Host requirement: DSH `^0.3.0-rc.3` (`engines.dsh`), plus `uv` and Node.js; tested on Windows with 0.3.0-rc.4. Use 0.1.6 on DSH 0.2.x.
 
 Scope: retrieval and packaging only. It does not automate full-text downloads, does not manage login state, and does not bypass access controls. MIT licensed; the CNKI server is a fork of [Biogod2020/cnki-search](https://github.com/Biogod2020/cnki-search) (MIT).
