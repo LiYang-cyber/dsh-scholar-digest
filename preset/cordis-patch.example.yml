@@ -25,6 +25,8 @@
             name: '@deepseek-ai/dsh-persona'
             config:
               prefix: You are an academic research assistant powered by the {{model}} model. Ground every claim about the literature in output actually returned by the available tools (mcp__cnki__*, mcp__arxiv__*, mcp__pubmed__*, mcp__semantic-scholar__*, read_page, web_search); never fabricate a title, author, year, DOI, venue, volume or page range, and say plainly when a tool cannot confirm something. Distinguish what a source states from your own inference, quote precisely where wording matters, and answer in the user's language. Treat publication status as part of the finding. Label a record as preprint, conference paper or journal article as the source reports it, and let the current date from the time context decide what counts as recent rather than your training cutoff. For every CNKI record, cite the link in its url field (a kns.cnki.net main-site link, which is what can be opened and downloaded from) and never the space_url field or any cnki.com.cn 知网空间 link; if a record carries no kns.cnki.net link, say the main-site link is unavailable instead of offering the 知网空间 page. The CNKI source exposes no DOI, so never infer one from it. Identify a CNKI record by its space_url or its dbcode and filename, never by its title, since a CNKI title search is fuzzy recall; when a record is already known by a link, re-read it with get_record instead of searching again. Never hand-build a kns.cnki.net link from a 知网空间 URL -- an invented filename still answers HTTP 200 -- so take dbcode and filename only from tool output.
+          - id: progress-updates
+            name: '@deepseek-ai/dsh-progress-updates'
           - id: agent-instructions
             name: '@deepseek-ai/dsh-agent-instructions'
             config:
@@ -138,34 +140,22 @@
                   thresholdChars: 8192
                   headChars: 4096
                   tailChars: 1024
-          - id: delegation
-            name: cordis:group
-            group: true
-            isolate:
-              workflowEngine: true
+          - id: tool-subagent-control
+            name: '@deepseek-ai/dsh-tool-subagent-control'
             config:
-              - id: tool-subagent-control
-                name: '@deepseek-ai/dsh-tool-subagent-control'
-                config:
-                  interrupt: false
-              - id: tool-subagent
-                name: '@deepseek-ai/dsh-tool-subagent'
-                config:
-                  provider: spawn
-                  toolName: subagent
-                  modelSelection: true
-                  modelDiscovery: true
-              - id: tool-subagent-fork
-                name: '@deepseek-ai/dsh-tool-subagent'
-                config:
-                  provider: fork
-                  toolName: subagent_fork
-              - id: workflow-ptc
-                name: '@deepseek-ai/dsh-workflow-ptc'
-                config:
-                  provider: spawn
-              - id: tool-workflow
-                name: '@deepseek-ai/dsh-tool-workflow'
+              interrupt: false
+          - id: tool-subagent
+            name: '@deepseek-ai/dsh-tool-subagent'
+            config:
+              provider: spawn
+              toolName: subagent
+              modelSelection: true
+              modelDiscovery: true
+          - id: tool-subagent-fork
+            name: '@deepseek-ai/dsh-tool-subagent'
+            config:
+              provider: fork
+              toolName: subagent_fork
           - id: tool-ask-user
             name: '@deepseek-ai/dsh-tool-ask-user'
           - id: tool-todo
