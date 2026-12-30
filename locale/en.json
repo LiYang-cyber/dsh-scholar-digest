@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Scholar digest",
-    "description": "Closes the gap in batch-searching CNKI literature with an agent: the academic research preset reads CNKI Space metadata, maps each link to the openable kns.cnki.net page server-side, and adds arXiv, PubMed and Semantic Scholar for English literature; the download-paper skill packages a topic into an offline HTML index, XLSX table, BibTeX, RIS and an arXiv download script."
+    "description": "Batch-searches CNKI (知网) and English literature for an agent, then delivers the review folder: the academic research preset maps CNKI Space records to openable kns.cnki.net main-site pages server-side (no login state or browser script) and adds arXiv, PubMed / Europe PMC and optional Semantic Scholar; the download-paper skill writes one topic directory with an offline HTML index, XLSX table, BibTeX, RIS and an arXiv batch-download script."
   }
 }
