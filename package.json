@@ -1,7 +1,7 @@
 {
   "name": "dsh-scholar-digest",
-  "version": "0.3.2",
-  "description": "DeepSeek Harness plugin that batch-search CNKI (知网) and English literature with an agent, then deliver one folder: offline HTML index, XLSX, BibTeX, RIS and arXiv download script. The academic research preset maps CNKI Space records to openable kns.cnki.net main-site pages server-side (no login state or browser script) and adds arXiv, PubMed / Europe PMC and optional Semantic Scholar; the download-paper skill produces the deliverables. Requires DSH 0.4.0-rc.1+ (use 0.2.0 on 0.3.x), uv and Node.js.",
+  "version": "0.3.3",
+  "description": "DeepSeek Harness plugin: batch-search CNKI (知网) and English literature with an agent, then deliver one folder with offline HTML index, XLSX, BibTeX, RIS and an arXiv download script.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
