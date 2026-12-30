@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "文献汇总（学术研究）",
-    "description": "给一个研究主题，让 Agent 批量检索知网与英文文献，并产出一个可直接交付的文献调研目录：学术研究 preset 在服务端把知网空间题录换算成可打开的 kns.cnki.net 主站页（无需登录态或浏览器脚本；全文仍取决于机构权限），并接入 arXiv、PubMed / Europe PMC 与可选的 Semantic Scholar；download-paper 技能在同一个专题目录里生成离线 HTML 索引、XLSX 总表、BibTeX、RIS 和 arXiv 批量下载脚本。"
+    "description": "给一个研究主题，让 Agent 批量检索知网与英文文献，并把结果做成一整个可交付的文献调研目录：离线 HTML 索引、XLSX 总表、BibTeX、RIS 和 arXiv 批量下载脚本。学术研究 preset 在服务端把知网空间题录换算成可打开的 kns.cnki.net 主站页（无需登录态或浏览器脚本；全文仍取决于机构权限），并接入 arXiv、PubMed / Europe PMC 与可选的 Semantic Scholar；download-paper 技能负责生成上述交付物。需要 DSH 0.4.0-rc.1+（0.3.x 用 0.2.0）、uv 与 Node.js。"
   }
 }
